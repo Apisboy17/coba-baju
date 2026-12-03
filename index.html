@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Coba Baju — Coba Baju Virtual &amp; Styling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fdf6f8;
+        --bg-soft: #fbeef3;
+        --card: #ffffff;
+        --card-2: #fdf1f5;
+        --ink: #33222e;
+        --ink-soft: #6d5563;
+        --line: #f0d7e0;
+        --pink: #e0508c;
+        --pink-deep: #c2336f;
+        --pink-soft: #fbd9e7;
+        --purple: #7c5cbf;
+        --purple-soft: #e6def8;
+        --gold: #b98a1d;
+        --ok: #1e7d4f;
+        --danger: #b3261e;
+        --shadow: 0 10px 30px rgba(194, 51, 111, 0.10);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d1420;
+          --bg-soft: #271a2c;
+          --card: #2c1f33;
+          --card-2: #352540;
+          --ink: #f7ecf2;
+          --ink-soft: #cdb4c4;
+          --line: #4a3350;
+          --pink: #f07bab;
+          --pink-deep: #f48fbc;
+          --pink-soft: #4a2a3e;
+          --purple: #b79ced;
+          --purple-soft: #3a2d55;
+          --gold: #e3b94e;
+          --ok: #5fd598;
+          --danger: #ff9d94;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      button, input, select { font: inherit; }
+      button { cursor: pointer; }
+      button, [role="button"], input:not([type="checkbox"], [type="radio"]) { min-height: 44px; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+
+      /* ---------- Header ---------- */
+      header.top {
+        background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+        border-bottom: 1px solid var(--line);
+      }
+      .top-inner { max-width: 1120px; margin: 0 auto; padding: 28px 16px 24px; }
+      .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      h1.brand {
+        font-family: "Fraunces", serif;
+        font-size: clamp(34px, 6vw, 48px);
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+      .demo-badge {
+        background: var(--pink);
+        color: #fff;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        padding: 8px 16px;
+        border-radius: 999px;
+        box-shadow: var(--shadow);
+      }
+      .tagline { margin: 8px 0 0; font-size: 19px; color: var(--ink-soft); max-width: 640px; }
+      .demo-note {
+        margin-top: 16px;
+        background: var(--card);
+        border: 1px dashed var(--pink);
+        border-radius: 14px;
+        padding: 12px 16px;
+        font-size: 16.5px;
+        max-width: 720px;
+      }
+      .demo-note strong { color: var(--pink-deep); }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 40px; }
+      h2.sec {
+        font-family: "Fraunces", serif;
+        font-size: clamp(25px, 4vw, 32px);
+        margin: 0 0 6px;
+      }
+      p.sec-sub { margin: 0 0 18px; color: var(--ink-soft); font-size: 17px; }
+
+      /* ---------- Stage layout ---------- */
+      .stage-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      @media (min-width: 860px) {
+        .stage-grid { grid-template-columns: minmax(320px, 460px) 1fr; align-items: start; }
+      }
+      .stage-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .stage {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        background:
+          radial-gradient(circle at 50% 0%, var(--pink-soft), transparent 65%),
+          var(--bg-soft);
+        display: flex; align-items: flex-end; justify-content: center;
+        overflow: hidden;
+      }
+      .stage .model-holder { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
+      .stage .model-holder svg { height: 96%; width: auto; max-width: 92%; }
+      .stage img.user-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .tryon-label {
+        position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+        background: var(--purple); color: #fff;
+        font-weight: 800; font-size: 15px; letter-spacing: 0.4px;
+        padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+        box-shadow: var(--shadow); z-index: 5;
+        display: none;
+      }
+      .stage.has-items .tryon-label { display: block; }
+      .layer { position: absolute; left: 50%; transform: translateX(-50%); z-index: 3; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18)); }
+      .layer svg { width: 100%; height: 100%; }
+      .layer-top { top: 13%; width: 62%; height: 44%; }
+      .layer-dress { top: 13%; width: 62%; height: 62%; }
+      .layer-bottom { top: 52%; width: 56%; height: 42%; }
+      .stage-empty {
+        position: absolute; inset: auto 16px 16px; text-align: center;
+        color: var(--ink-soft); font-size: 16px; z-index: 2;
+        background: color-mix(in srgb, var(--card) 82%, transparent);
+        border-radius: 12px; padding: 8px 12px;
+      }
+      .stage.has-items .stage-empty { display: none; }
+
+      .model-picker { padding: 16px; border-top: 1px solid var(--line); }
+      .model-picker p { margin: 0 0 10px; font-weight: 700; font-size: 16px; }
+      .picker-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .picker-btn {
+        flex: 1 1 130px;
+        border: 2px solid var(--line);
+        background: var(--card-2);
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 10px 12px;
+        font-weight: 700; font-size: 16px;
+        min-height: 52px;
+      }
+      .picker-btn[aria-pressed="true"] { border-color: var(--pink); background: var(--pink-soft); color: var(--pink-deep); }
+      .picker-btn.upload { border-style: dashed; border-color: var(--purple); color: var(--purple); background: var(--purple-soft); }
+
+      /* ---------- Side panel ---------- */
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px;
+      }
+      .panel h3 { margin: 0 0 4px; font-size: 21px; }
+      .panel .hint { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 14px; }
+      .sel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .sel-item {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--card-2); border: 1px solid var(--line);
+        border-radius: 14px; padding: 10px 12px;
+      }
+      .sel-item .thumb { width: 52px; height: 52px; flex: 0 0 52px; background: var(--card); border-radius: 10px; padding: 4px; }
+      .sel-item .thumb svg { width: 100%; height: 100%; }
+      .sel-item .meta { flex: 1; min-width: 0; }
+      .sel-item .meta b { display: block; font-size: 16.5px; }
+      .sel-item .meta span { color: var(--ink-soft); font-size: 14.5px; }
+      .sel-item .price { font-weight: 800; white-space: nowrap; font-size: 16px; }
+      .btn-remove {
+        border: none; background: transparent; color: var(--danger);
+        font-weight: 700; font-size: 15px; padding: 8px 10px; min-height: 44px;
+      }
+      .empty-msg { color: var(--ink-soft); font-size: 16.5px; background: var(--card-2); border: 1px dashed var(--line); border-radius: 14px; padding: 16px; text-align: center; }
+      .total-row {
+        display: flex; justify-content: space-between; align-items: baseline;
+        border-top: 2px solid var(--line); margin-top: 16px; padding-top: 14px;
+        font-size: 18px;
+      }
+      .total-row b { font-size: 24px; color: var(--pink-deep); }
+      .save-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+      .save-row input {
+        flex: 1 1 180px;
+        border: 2px solid var(--line); border-radius: 12px;
+        padding: 10px 14px; background: var(--card); color: var(--ink); font-size: 16.5px;
+      }
+      .btn-primary {
+        background: var(--pink); color: #fff; border: none;
+        border-radius: 12px; padding: 12px 22px;
+        font-weight: 800; font-size: 17px; min-height: 52px;
+        box-shadow: var(--shadow);
+      }
+      .btn-primary:active { background: var(--pink-deep); }
+      .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+      .toast { margin-top: 12px; color: var(--ok); font-weight: 700; font-size: 15.5px; min-height: 24px; }
+
+      /* ---------- Presets ---------- */
+      .preset-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 760px) { .preset-grid { grid-template-columns: repeat(3, 1fr); } }
+      .preset-card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .preset-card h3 { margin: 0; font-size: 20px; }
+      .preset-card ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 16px; }
+      .preset-card .p-total { font-weight: 800; font-size: 17px; color: var(--pink-deep); }
+      .btn-ghost {
+        margin-top: auto;
+        background: var(--purple-soft); color: var(--purple);
+        border: 2px solid var(--purple); border-radius: 12px;
+        padding: 10px 16px; font-weight: 800; font-size: 16px; min-height: 50px;
+      }
+
+      /* ---------- Filters ---------- */
+      .filter-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+      .chip {
+        border: 2px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 16px; min-height: 48px;
+      }
+      .chip[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+      /* ---------- Catalog ---------- */
+      .catalog { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      @media (min-width: 560px) { .catalog { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 960px) { .catalog { grid-template-columns: repeat(4, 1fr); } }
+      .item-card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .item-card.selected { outline: 3px solid var(--pink); outline-offset: -3px; }
+      .item-art {
+        background: linear-gradient(160deg, var(--pink-soft), var(--purple-soft));
+        padding: 18px; display: flex; justify-content: center;
+      }
+      .item-art svg { width: 150px; height: 150px; }
+      .item-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .item-body h3 { margin: 0; font-size: 19px; }
+      .cat-tag {
+        align-self: flex-start;
+        background: var(--purple-soft); color: var(--purple);
+        font-size: 13.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+        padding: 4px 10px; border-radius: 999px;
+      }
+      .swatches { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .swatches span.lbl { font-size: 14.5px; color: var(--ink-soft); font-weight: 600; }
+      .swatch {
+        width: 38px; height: 38px; min-height: 38px; border-radius: 50%;
+        border: 2px solid var(--line); padding: 0;
+      }
+      .swatch[aria-pressed="true"] { border-color: var(--pink-deep); box-shadow: 0 0 0 3px var(--pink-soft); }
+      .item-price { font-size: 21px; font-weight: 800; color: var(--pink-deep); margin-top: 2px; }
+      .btn-try {
+        margin-top: auto;
+        background: var(--pink); color: #fff; border: none; border-radius: 12px;
+        padding: 12px; font-weight: 800; font-size: 17px; min-height: 52px; width: 100%;
+      }
+      .btn-try.on { background: var(--ok); }
+
+      /* ---------- Saved outfits ---------- */
+      .saved-list { display: grid; gap: 14px; }
+      .saved-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; box-shadow: var(--shadow);
+      }
+      .saved-card h3 { margin: 0 0 4px; font-size: 19px; }
+      .saved-card p { margin: 0 0 6px; color: var(--ink-soft); font-size: 16px; }
+      .saved-card .s-total { font-weight: 800; color: var(--pink-deep); font-size: 17px; }
+      .saved-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+      .btn-load {
+        background: var(--purple); color: #fff; border: none; border-radius: 12px;
+        padding: 10px 20px; font-weight: 800; font-size: 16px; min-height: 48px;
+      }
+      .btn-del {
+        background: transparent; color: var(--danger); border: 2px solid var(--danger);
+        border-radius: 12px; padding: 10px 20px; font-weight: 800; font-size: 16px; min-height: 48px;
+      }
+
+      /* ---------- API settings ---------- */
+      .api-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; box-shadow: var(--shadow);
+      }
+      .api-card label { font-weight: 700; display: block; margin-bottom: 8px; font-size: 17px; }
+      .api-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .api-row input {
+        flex: 1 1 260px; border: 2px solid var(--line); border-radius: 12px;
+        padding: 12px 14px; background: var(--card); color: var(--ink); font-size: 16.5px;
+      }
+      .api-note {
+        margin-top: 16px; background: var(--bg-soft); border: 1px solid var(--line);
+        border-radius: 12px; padding: 12px 16px; font-size: 16px;
+      }
+      .api-note strong { color: var(--pink-deep); }
+
+      footer { margin-top: 48px; text-align: center; color: var(--ink-soft); font-size: 15px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .model-picker { position: relative; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand-row">
+          <h1 class="brand">Coba Baju</h1>
+          <span class="demo-badge">Mode Demo</span>
+        </div>
+        <p class="tagline">Coba baju virtual &amp; padu padan outfit — pilih model, pakai bajunya, simpan gaya favoritmu.</p>
+        <p class="demo-note"><strong>Mode Demo:</strong> Try-on AI (Clothsy) akan aktif setelah kunci API diterima — saat ini berjalan dalam mode demo.</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- ============ MODEL & TRY-ON ============ -->
+      <section aria-labelledby="h-model">
+        <h2 class="sec" id="h-model">Model &amp; Pratinjau Try-On</h2>
+        <p class="sec-sub">Upload fotomu sendiri atau pakai model contoh, lalu tekan “Coba Pakai” pada baju di katalog.</p>
+
+        <div class="stage-grid">
+          <div class="stage-card">
+            <div class="stage" id="stage">
+              <span class="tryon-label">Hasil Try-On (Mode Demo)</span>
+              <div class="model-holder" id="modelHolder"></div>
+              <div id="layerHolder"></div>
+              <p class="stage-empty">Belum ada baju yang dipakai. Pilih baju dari katalog di bawah ya.</p>
+            </div>
+            <div class="model-picker">
+              <p>Pilih model:</p>
+              <div class="picker-row">
+                <button type="button" class="picker-btn" id="btnModelA" aria-pressed="true">Model A<br />Perempuan</button>
+                <button type="button" class="picker-btn" id="btnModelB" aria-pressed="false">Model B<br />Laki-laki</button>
+                <button type="button" class="picker-btn upload" id="btnUpload">Upload Foto</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" aria-labelledby="h-outfit">
+            <h3 id="h-outfit">Outfit yang Dipilih</h3>
+            <p class="hint">Kamu bisa memadukan beberapa item sekaligus, misalnya atasan + bawahan + jaket.</p>
+            <div id="selectedArea"></div>
+            <div class="total-row"><span>Total harga</span><b id="totalPrice">Rp 0</b></div>
+            <div class="save-row">
+              <input type="text" id="outfitName" placeholder="Nama outfit, mis. Gaya Kantor" aria-label="Nama outfit" maxlength="40" />
+              <button type="button" class="btn-primary" id="btnSaveOutfit">Simpan Outfit</button>
+            </div>
+            <p class="toast" id="saveToast" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SARAN OUTFIT ============ -->
+      <section aria-labelledby="h-saran">
+        <h2 class="sec" id="h-saran">Saran Outfit</h2>
+        <p class="sec-sub">Kombinasi pilihan yang siap dipakai — satu ketukan langsung terpasang di model.</p>
+        <div class="preset-grid" id="presetGrid"></div>
+      </section>
+
+      <!-- ============ KATALOG ============ -->
+      <section aria-labelledby="h-katalog">
+        <h2 class="sec" id="h-katalog">Katalog Baju</h2>
+        <p class="sec-sub">Delapan item pilihan. Ganti warna lewat lingkaran warna, lalu tekan “Coba Pakai”.</p>
+        <div class="filter-row" id="filterRow" role="group" aria-label="Filter kategori"></div>
+        <div class="catalog" id="catalog"></div>
+      </section>
+
+      <!-- ============ OUTFIT TERSIMPAN ============ -->
+      <section aria-labelledby="h-tersimpan">
+        <h2 class="sec" id="h-tersimpan">Outfit Tersimpan</h2>
+        <p class="sec-sub">Kombinasi yang kamu simpan ada di sini. Tekan “Muat” untuk memakainya lagi.</p>
+        <div class="saved-list" id="savedList"></div>
+      </section>
+
+      <!-- ============ PENGATURAN API ============ -->
+      <section aria-labelledby="h-api">
+        <h2 class="sec" id="h-api">Pengaturan API</h2>
+        <p class="sec-sub">Persiapan untuk menyambungkan try-on AI Clothsy lewat server proxy milikmu sendiri.</p>
+        <div class="api-card">
+          <label for="proxyUrl">URL Proxy API (opsional)</label>
+          <div class="api-row">
+            <input type="url" id="proxyUrl" placeholder="https://proxy-kamu.example.com/tryon" autocomplete="off" />
+            <button type="button" class="btn-primary" id="btnSaveProxy">Simpan</button>
+          </div>
+          <p class="toast" id="proxyToast" role="status"></p>
+          <p class="api-note"><strong>Penting:</strong> Kunci API Clothsy TIDAK disimpan di aplikasi ini — hubungkan lewat server proxy Anda sendiri.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>Coba Baju — dibuat untuk HackTheFashion Global&rsquo;26. Semua harga dalam Rupiah.</p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ================= DATA ================= */
+      var ITEMS = [
+        { id: "kemeja-putih",   name: "Kemeja Putih",       cat: "Atasan",  type: "shirt",  price: 199000,
+          colors: [ {n:"Putih", c:"#f7f5f0"}, {n:"Biru Muda", c:"#bcd8f5"}, {n:"Krem", c:"#efe0bd"} ] },
+        { id: "kaos-hitam",     name: "Kaos Oversize Hitam", cat: "Atasan", type: "tee",    price: 129000,
+          colors: [ {n:"Hitam", c:"#2b2b30"}, {n:"Putih", c:"#f7f5f0"}, {n:"Olive", c:"#7a8461"} ] },
+        { id: "jaket-denim",    name: "Jaket Denim Biru",    cat: "Jaket",  type: "jacket", price: 349000,
+          colors: [ {n:"Biru Denim", c:"#3e6fb4"}, {n:"Biru Muda", c:"#7fa8d9"}, {n:"Hitam", c:"#2b2b30"} ] },
+        { id: "hoodie-abu",     name: "Hoodie Abu-abu",      cat: "Atasan", type: "hoodie", price: 249000,
+          colors: [ {n:"Abu-abu", c:"#9aa0a6"}, {n:"Hitam", c:"#2b2b30"}, {n:"Krem", c:"#efe0bd"} ] },
+        { id: "dress-bunga",    name: "Dress Bunga",         cat: "Dress",  type: "dress",  price: 299000,
+          colors: [ {n:"Pink Bunga", c:"#f6a8c1", floral:true}, {n:"Merah Muda", c:"#ef7d9b"}, {n:"Lavender", c:"#b9a5e3", floral:true} ] },
+        { id: "celana-jeans",   name: "Celana Jeans",        cat: "Bawahan", type: "pants", price: 279000,
+          colors: [ {n:"Biru", c:"#41619b"}, {n:"Hitam", c:"#2b2b30"}, {n:"Biru Muda", c:"#8fb0d8"} ] },
+        { id: "rok-plisket",    name: "Rok Plisket Krem",    cat: "Bawahan", type: "skirt", price: 179000,
+          colors: [ {n:"Krem", c:"#eadfc6"}, {n:"Pink", c:"#f3b8cd"}, {n:"Hitam", c:"#2b2b30"} ] },
+        { id: "blazer-krem",    name: "Blazer Krem",         cat: "Jaket",  type: "blazer", price: 399000,
+          colors: [ {n:"Krem", c:"#e8dcc0"}, {n:"Hitam", c:"#2b2b30"}, {n:"Abu-abu", c:"#9aa0a6"} ] }
+      ];
+
+      var PRESETS = [
+        { name: "Kasual Sehari-hari", items: ["kaos-hitam", "celana-jeans"] },
+        { name: "Formal Santai",      items: ["kemeja-putih", "blazer-krem", "celana-jeans"] },
+        { name: "Hangout Ceria",      items: ["hoodie-abu", "rok-plisket"] }
+      ];
+
+      var CATEGORIES = ["Semua", "Atasan", "Bawahan", "Dress", "Jaket"];
+      var LS_OUTFITS = "cobabaju_outfits_v1";
+      var LS_PROXY = "cobabaju_proxy_url";
+
+      /* ================= HELPERS ================= */
+      function rp(n) { return "Rp " + n.toLocaleString("id-ID"); }
+      function byId(id) { return document.getElementById(id); }
+      function itemById(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
+      function shade(hex, amt) {
+        var n = parseInt(hex.slice(1), 16);
+        var r = Math.max(0, Math.min(255, (n >> 16) + amt));
+        var g = Math.max(0, Math.min(255, ((n >> 8) & 255) + amt));
+        var b = Math.max(0, Math.min(255, (n & 255) + amt));
+        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      }
+
+      /* ================= GARMENT SVG ================= */
+      function garmentSVG(item, colorIdx) {
+        var col = item.colors[colorIdx || 0];
+        var c = col.c, dark = shade(c, -28), light = shade(c, 22);
+        var s = 'stroke="rgba(60,30,50,0.28)" stroke-width="2.5" stroke-linejoin="round"';
+        var inner = "";
+        switch (item.type) {
+          case "shirt":
+            inner =
+              '<path d="M72 26 L42 40 L24 92 L48 98 L48 172 L152 172 L152 98 L176 92 L158 40 L128 26 C128 44 114 54 100 54 C86 54 72 44 72 26 Z" fill="' + c + '" ' + s + '/>' +
+              '<path d="M84 28 L100 56 L116 28 L128 26 C124 46 112 58 100 58 C88 58 76 46 72 26 Z" fill="' + light + '" ' + s + '/>' +
+              '<line x1="100" y1="58" x2="100" y2="172" stroke="rgba(60,30,50,0.25)" stroke-width="2.5"/>' +
+              '<circle cx="100" cy="78" r="3.2" fill="' + dark + '"/><circle cx="100" cy="104" r="3.2" fill="' + dark + '"/><circle cx="100" cy="130" r="3.2" fill="' + dark + '"/><circle cx="100" cy="156" r="3.2" fill="' + dark + '"/>' +
+              '<path d="M58 140 L84 140 L84 162 L58 162 Z" fill="' + light + '" ' + s + '/>';
+            break;
+          case "tee":
+            inner =
+              '<path d="M74 30 C84 44 116 44 126 30 L164 48 L182 96 L150 104 L150 172 L50 172 L50 104 L18 96 L36 48 Z" fill="' + c + '" ' + s + '/>' +
+              '<path d="M74 30 C84 44 116 44 126 30 C122 52 110 60 100 60 C90 60 78 52 74 30 Z" fill="' + dark + '"/>' +
+              '<path d="M50 156 L150 156" stroke="rgba(255,255,255,0.18)" stroke-width="3"/>';
+            break;
+          case "jacket":
+            inner =
+              '<path d="M72 26 L40 42 L26 96 L50 100 L50 174 L150 174 L150 100 L174 96 L160 42 L128 26 L100 52 Z" fill="' + c + '" ' + s + '/>' +
+              '<path d="M72 26 L100 52 L100 174 L82 174 L82 60 Z" fill="' + light + '" opacity="0.55"/>' +
+              '<path d="M128 26 L100 52 L100 174 L118 174 L118 60 Z" fill="' + dark + '" opacity="0.35"/>' +
+              '<path d="M78 30 L100 54 L94 66 L70 40 Z" fill="' + dark + '" ' + s + '/>' +
+              '<path d="M122 30 L100 54 L106 66 L130 40 Z" fill="' + dark + '" ' + s + '/>' +
+              '<path d="M58 112 L84 112 L84 132 L58 132 Z" fill="' + light + '" ' + s + '/>' +
+              '<path d="M116 112 L142 112 L142 132 L116 132 Z" fill="' + light + '" ' + s + '/>' +
+              '<circle cx="100" cy="86" r="3" fill="#d9d9d9"/><circle cx="100" cy="116" r="3" fill="#d9d9d9"/><circle cx="100" cy="146" r="3" fill="#d9d9d9"/>';
+            break;
+          case "hoodie":
+            inner =
+              '<path d="M100 16 C74 16 62 34 64 52 L44 62 L28 108 L52 112 L52 174 L148 174 L148 112 L172 108 L156 62 L136 52 C138 34 126 16 100 16 Z" fill="' + c + '" ' + s + '/>' +
+              '<path d="M100 30 C84 30 76 40 77 52 C86 60 114 60 123 52 C124 40 116 30 100 30 Z" fill="' + dark + '"/>' +
+              '<line x1="92" y1="60" x2="90" y2="78" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>' +
+              '<line x1="108" y1="60" x2="110" y2="78" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>' +
+              '<path d="M72 132 L128 132 L120 168 L80 168 Z" fill="' + light + '" ' + s + '/>';
+            break;
+          case "dress":
+            var flowers = "";
+            if (col.floral) {
+              var pts = [[78,96],[112,88],[132,118],[70,132],[104,140],[126,152],[88,164],[140,84]];
+              for (var i = 0; i < pts.length; i++) {
+                flowers += '<g fill="#ffffff" opacity="0.85"><circle cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="4"/><circle cx="' + (pts[i][0]+5) + '" cy="' + (pts[i][1]+3) + '" r="3.4"/><circle cx="' + pts[i][0] + '" cy="' + (pts[i][1]+1) + '" r="1.8" fill="#e0508c"/></g>';
+              }
+            }
+            inner =
+              '<path d="M76 26 C84 40 116 40 124 26 L132 74 L162 176 L38 176 L68 74 Z" fill="' + c + '" ' + s + '/>' +
+              '<path d="M68 74 L132 74 L136 92 L64 92 Z" fill="' + dark + '" opacity="0.5"/>' +
+              flowers;
+            break;
+          case "pants":
+            inner =
+              '<path d="M58 22 L142 22 L150 178 L118 178 L104 74 L96 74 L82 178 L50 178 Z" fill="' + c + '" ' + s + '/>' +
+              '<path d="M58 22 L142 22 L143 44 L57 44 Z" fill="' + dark + '"/>' +
+              '<circle cx="100" cy="33" r="3.4" fill="#d9d9d9"/>' +
+              '<path d="M64 52 L88 52 L86 68 L66 66 Z" fill="' + light + '" ' + s + '/>' +
+              '<path d="M112 52 L136 52 L134 66 L114 68 Z" fill="' + light + '" ' + s + '/>';
+            break;
+          case "skirt":
+            var pleats = "";
+            for (var x = 66; x <= 134; x += 11) {
+              pleats += '<line x1="' + x + '" y1="66" x2="' + (x - 6) + '" y2="168" stroke="rgba(60,30,50,0.22)" stroke-width="2.5"/>';
+            }
+            inner =
+              '<path d="M62 34 L138 34 L158 172 L42 172 Z" fill="' + c + '" ' + s + '/>' +
+              '<path d="M62 34 L138 34 L141 58 L59 58 Z" fill="' + dark + '"/>' + pleats;
+            break;
+          case "blazer":
+            inner =
+              '<path d="M72 24 L42 38 L28 92 L50 96 L50 178 L150 178 L150 96 L172 92 L158 38 L128 24 L100 58 Z" fill="' + c + '" ' + s + '/>' +
+              '<path d="M72 24 L100 58 L88 96 L64 52 Z" fill="' + dark + '" ' + s + '/>' +
+              '<path d="M128 24 L100 58 L112 96 L136 52 Z" fill="' + dark + '" ' + s + '/>' +
+              '<path d="M100 58 L100 178" stroke="rgba(60,30,50,0.25)" stroke-width="2.5"/>' +
+              '<circle cx="112" cy="128" r="3.4" fill="' + dark + '"/>' +
+              '<path d="M56 138 L80 138 L80 158 L56 158 Z" fill="' + light + '" ' + s + '/>' +
+              '<path d="M120 138 L144 138 L144 158 L120 158 Z" fill="' + light + '" ' + s + '/>';
+            break;
+        }
+        return '<svg viewBox="0 0 200 200" role="img" aria-label="' + item.name + '">' + inner + "</svg>";
+      }
+
+      /* ================= MANNEQUIN SVG ================= */
+      function mannequinSVG(kind) {
+        var skin = "#e9c39a", cloth = kind === "A" ? "#f3b8cd" : "#a9c6e8";
+        var body;
+        if (kind === "A") {
+          body =
+            '<circle cx="100" cy="30" r="17" fill="' + skin + '"/>' +
+            '<path d="M100 8 C84 8 80 24 82 36 C74 30 76 12 88 6 C98 1 112 4 118 12 C126 22 124 34 117 38 C120 24 114 10 100 8 Z" fill="#5b3a29"/>' +
+            '<path d="M84 52 C78 78 84 96 88 108 L74 176 L126 176 L112 108 C116 96 122 78 116 52 C110 46 90 46 84 52 Z" fill="' + cloth + '" stroke="rgba(60,30,50,0.25)" stroke-width="2.5"/>' +
+            '<path d="M84 54 C66 66 56 88 54 108 L66 112 C70 94 76 78 86 68 Z" fill="' + skin + '"/>' +
+            '<path d="M116 54 C134 66 144 88 146 108 L134 112 C130 94 124 78 114 68 Z" fill="' + skin + '"/>' +
+            '<path d="M86 176 L82 236 M114 176 L118 236" stroke="' + skin + '" stroke-width="11" stroke-linecap="round"/>';
+        } else {
+          body =
+            '<circle cx="100" cy="30" r="17" fill="' + skin + '"/>' +
+            '<path d="M83 28 C83 12 92 6 100 6 C110 6 117 13 117 26 C110 18 90 18 83 28 Z" fill="#2e2a26"/>' +
+            '<path d="M78 50 L122 50 L126 112 L116 112 L114 176 L86 176 L84 112 L74 112 Z" fill="' + cloth + '" stroke="rgba(60,30,50,0.25)" stroke-width="2.5"/>' +
+            '<path d="M78 52 C62 62 54 82 52 102 L64 106 C67 88 72 72 82 64 Z" fill="' + skin + '"/>' +
+            '<path d="M122 52 C138 62 146 82 148 102 L136 106 C133 88 128 72 118 64 Z" fill="' + skin + '"/>' +
+            '<path d="M88 176 L86 236 M112 176 L114 236" stroke="#4a4a55" stroke-width="12" stroke-linecap="round"/>';
+        }
+        return '<svg viewBox="0 0 200 250" role="img" aria-label="Model ' + kind + '">' + body + "</svg>";
+      }
+
+      /* ================= STATE ================= */
+      var state = {
+        model: "A",           // "A" | "B" | "photo"
+        photoURL: null,
+        filter: "Semua",
+        chosenColor: {},      // itemId -> colorIdx (catalog choice)
+        selected: {}          // itemId -> colorIdx (worn)
+      };
+      ITEMS.forEach(function (it) { state.chosenColor[it.id] = 0; });
+
+      /* ================= RENDER: MODEL & STAGE ================= */
+      function renderModel() {
+        var holder = byId("modelHolder");
+        if (state.model === "photo" && state.photoURL) {
+          holder.innerHTML = '<img class="user-photo" src="' + state.photoURL + '" alt="Foto kamu sebagai model" />';
+        } else {
+          holder.innerHTML = mannequinSVG(state.model === "B" ? "B" : "A");
+        }
+        byId("btnModelA").setAttribute("aria-pressed", state.model === "A" ? "true" : "false");
+        byId("btnModelB").setAttribute("aria-pressed", state.model === "B" ? "true" : "false");
+        renderLayers();
+      }
+
+      function layerClass(item) {
+        if (item.type === "dress") return "layer layer-dress";
+        if (item.cat === "Bawahan") return "layer layer-bottom";
+        return "layer layer-top";
+      }
+
+      function renderLayers() {
+        var holder = byId("layerHolder");
+        var html = "";
+        // Draw bottoms first, then dress, then tops/jackets on top
+        var order = { Bawahan: 0, Dress: 1, Atasan: 2, Jaket: 3 };
+        var worn = Object.keys(state.selected).map(itemById).filter(Boolean);
+        worn.sort(function (a, b) { return (order[a.cat] || 0) - (order[b.cat] || 0); });
+        worn.forEach(function (item) {
+          html += '<div class="' + layerClass(item) + '">' + garmentSVG(item, state.selected[item.id]) + "</div>";
+        });
+        holder.innerHTML = html;
+        byId("stage").classList.toggle("has-items", worn.length > 0);
+      }
+
+      /* ================= RENDER: SELECTED PANEL ================= */
+      function totalOf(map) {
+        var t = 0;
+        Object.keys(map).forEach(function (id) { var it = itemById(id); if (it) t += it.price; });
+        return t;
+      }
+
+      function renderSelected() {
+        var area = byId("selectedArea");
+        var ids = Object.keys(state.selected);
+        if (!ids.length) {
+          area.innerHTML = '<p class="empty-msg">Belum ada item dipilih. Tekan “Coba Pakai” di katalog untuk mulai.</p>';
+        } else {
+          var html = '<ul class="sel-list">';
+          ids.forEach(function (id) {
+            var it = itemById(id), ci = state.selected[id];
+            html += '<li class="sel-item">' +
+              '<span class="thumb">' + garmentSVG(it, ci) + "</span>" +
+              '<span class="meta"><b>' + it.name + "</b><span>" + it.cat + " · Warna " + it.colors[ci].n + "</span></span>" +
+              '<span class="price">' + rp(it.price) + "</span>" +
+              '<button type="button" class="btn-remove" data-remove="' + id + '" aria-label="Hapus ' + it.name + ' dari outfit">Hapus</button>' +
+              "</li>";
+          });
+          html += "</ul>";
+          area.innerHTML = html;
+          area.querySelectorAll("[data-remove]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              delete state.selected[btn.getAttribute("data-remove")];
+              syncAll();
+            });
+          });
+        }
+        byId("totalPrice").textContent = rp(totalOf(state.selected));
+        byId("btnSaveOutfit").disabled = ids.length === 0;
+      }
+
+      /* ================= RENDER: CATALOG ================= */
+      function renderFilters() {
+        var row = byId("filterRow");
+        row.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chip"; b.textContent = cat;
+          b.setAttribute("aria-pressed", state.filter === cat ? "true" : "false");
+          b.addEventListener("click", function () { state.filter = cat; renderFilters(); renderCatalog(); });
+          row.appendChild(b);
+        });
+      }
+
+      function renderCatalog() {
+        var cat = byId("catalog");
+        cat.innerHTML = "";
+        ITEMS.filter(function (it) { return state.filter === "Semua" || it.cat === state.filter; })
+          .forEach(function (item) {
+            var card = document.createElement("article");
+            card.className = "item-card" + (state.selected[item.id] !== undefined ? " selected" : "");
+            var sw = "";
+            item.colors.forEach(function (col, idx) {
+              sw += '<button type="button" class="swatch" data-color="' + idx + '" style="background:' + col.c + '" aria-pressed="' + (state.chosenColor[item.id] === idx) + '" aria-label="Warna ' + col.n + ' untuk ' + item.name + '" title="' + col.n + '"></button>';
+            });
+            var worn = state.selected[item.id] !== undefined;
+            card.innerHTML =
+              '<div class="item-art">' + garmentSVG(item, state.chosenColor[item.id]) + "</div>" +
+              '<div class="item-body">' +
+                '<span class="cat-tag">' + item.cat + "</span>" +
+                "<h3>" + item.name + "</h3>" +
+                '<div class="swatches"><span class="lbl">Warna: ' + item.colors[state.chosenColor[item.id]].n + "</span><br/>" + sw + "</div>" +
+                '<div class="item-price">' + rp(item.price) + "</div>" +
+                '<button type="button" class="btn-try' + (worn ? " on" : "") + '">' + (worn ? "Sedang Dipakai ✓" : "Coba Pakai") + "</button>" +
+              "</div>";
+            card.querySelectorAll(".swatch").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var idx = parseInt(btn.getAttribute("data-color"), 10);
+                state.chosenColor[item.id] = idx;
+                if (state.selected[item.id] !== undefined) state.selected[item.id] = idx;
+                renderCatalog(); renderLayers(); renderSelected();
+              });
+            });
+            card.querySelector(".btn-try").addEventListener("click", function () {
+              if (state.selected[item.id] !== undefined) delete state.selected[item.id];
+              else state.selected[item.id] = state.chosenColor[item.id];
+              syncAll();
+              byId("stage").scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+            cat.appendChild(card);
+          });
+      }
+
+      /* ================= RENDER: PRESETS ================= */
+      function renderPresets() {
+        var grid = byId("presetGrid");
+        grid.innerHTML = "";
+        PRESETS.forEach(function (p) {
+          var total = 0, lis = "";
+          p.items.forEach(function (id) { var it = itemById(id); total += it.price; lis += "<li>" + it.name + "</li>"; });
+          var card = document.createElement("div");
+          card.className = "preset-card";
+          card.innerHTML = "<h3>" + p.name + "</h3><ul>" + lis + '</ul><span class="p-total">Total ' + rp(total) + '</span>' +
+            '<button type="button" class="btn-ghost">Pakai Outfit Ini</button>';
+          card.querySelector("button").addEventListener("click", function () {
+            state.selected = {};
+            p.items.forEach(function (id) { state.selected[id] = state.chosenColor[id]; });
+            syncAll();
+            byId("stage").scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      /* ================= SAVED OUTFITS (localStorage) ================= */
+      function loadSaved() {
+        try { return JSON.parse(localStorage.getItem(LS_OUTFITS) || "[]"); }
+        catch (e) { return []; }
+      }
+      function storeSaved(list) {
+        try { localStorage.setItem(LS_OUTFITS, JSON.stringify(list)); } catch (e) {}
+      }
+      function renderSaved() {
+        var list = loadSaved();
+        var box = byId("savedList");
+        if (!list.length) {
+          box.innerHTML = '<p class="empty-msg">Belum ada outfit tersimpan. Susun outfit, beri nama, lalu tekan “Simpan Outfit”.</p>';
+          return;
+        }
+        box.innerHTML = "";
+        list.forEach(function (o, idx) {
+          var names = Object.keys(o.items).map(function (id) { var it = itemById(id); return it ? it.name : ""; }).filter(Boolean).join(", ");
+          var total = 0;
+          Object.keys(o.items).forEach(function (id) { var it = itemById(id); if (it) total += it.price; });
+          var card = document.createElement("div");
+          card.className = "saved-card";
+          card.innerHTML = "<h3>" + escapeHtml(o.name) + "</h3><p>" + names + '</p><span class="s-total">Total ' + rp(total) + "</span>" +
+            '<div class="saved-actions"><button type="button" class="btn-load">Muat</button><button type="button" class="btn-del">Hapus</button></div>';
+          card.querySelector(".btn-load").addEventListener("click", function () {
+            state.selected = {};
+            Object.keys(o.items).forEach(function (id) {
+              if (itemById(id)) { state.selected[id] = o.items[id]; state.chosenColor[id] = o.items[id]; }
+            });
+            syncAll();
+            byId("stage").scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+          card.querySelector(".btn-del").addEventListener("click", function () {
+            var l = loadSaved(); l.splice(idx, 1); storeSaved(l); renderSaved();
+          });
+          box.appendChild(card);
+        });
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function syncAll() { renderLayers(); renderSelected(); renderCatalog(); }
+
+      /* ================= EVENTS ================= */
+      byId("btnModelA").addEventListener("click", function () { state.model = "A"; renderModel(); });
+      byId("btnModelB").addEventListener("click", function () { state.model = "B"; renderModel(); });
+      byId("btnUpload").addEventListener("click", function () {
+        var input = document.createElement("input");
+        input.type = "file";
+        input.accept = "image/*";
+        input.style.display = "none";
+        input.addEventListener("change", function () {
+          var file = input.files && input.files[0];
+          if (file) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              state.photoURL = reader.result;
+              state.model = "photo";
+              renderModel();
+            };
+            reader.readAsDataURL(file);
+          }
+          document.body.removeChild(input);
+        });
+        document.body.appendChild(input);
+        input.click();
+      });
+
+      byId("btnSaveOutfit").addEventListener("click", function () {
+        var ids = Object.keys(state.selected);
+        if (!ids.length) return;
+        var list = loadSaved();
+        var name = byId("outfitName").value.trim() || ("Outfit " + (list.length + 1));
+        var items = {};
+        ids.forEach(function (id) { items[id] = state.selected[id]; });
+        list.unshift({ name: name, items: items });
+        storeSaved(list);
+        byId("outfitName").value = "";
+        byId("saveToast").textContent = "Outfit “" + name + "” tersimpan. Lihat di bagian Outfit Tersimpan di bawah.";
+        renderSaved();
+      });
+
+      /* API proxy settings */
+      var proxyInput = byId("proxyUrl");
+      try { proxyInput.value = localStorage.getItem(LS_PROXY) || ""; } catch (e) {}
+      byId("btnSaveProxy").addEventListener("click", function () {
+        try { localStorage.setItem(LS_PROXY, proxyInput.value.trim()); } catch (e) {}
+        byId("proxyToast").textContent = "URL proxy tersimpan di perangkat ini.";
+      });
+
+      /* ================= INIT ================= */
+      renderModel();
+      renderSelected();
+      renderFilters();
+      renderCatalog();
+      renderPresets();
+      renderSaved();
+    </script>
+  </body>
+</html>
